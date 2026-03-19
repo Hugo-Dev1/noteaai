@@ -50,7 +50,6 @@ jobs:
       # ── 3. Dependencies ────────────────────────────────────
       - name: Install dependencies
         run: flutter pub get
-        working-directory: noteai
 
       # ── 4. Code generation ─────────────────────────────────
       # Must run before analyze and test because:
@@ -59,7 +58,6 @@ jobs:
       # Without this step, the analyzer reports missing generated symbols.
       - name: Generate code (Riverpod + Isar)
         run: dart run build_runner build --delete-conflicting-outputs
-        working-directory: noteai
 
       # ── 5. Security check ──────────────────────────────────
       # Verifies that the .env file (which contains the Gemini API key)
@@ -68,10 +66,9 @@ jobs:
       # but CI provides a hard guarantee.
       - name: Verify .env is not committed
         run: |
-          if git ls-files --error-unmatch noteai/.env 2>/dev/null; then
+          if git ls-files --error-unmatch .env 2>/dev/null; then
             echo "SECURITY ERROR: .env is tracked by git. Remove it with:"
-            echo "  git rm --cached noteai/.env"
-            echo "  echo '.env' >> noteai/.gitignore"
+            echo "  git rm --cached .env"
             exit 1
           fi
           echo "Security check passed: .env is not committed to version control."
@@ -81,12 +78,10 @@ jobs:
       # The project maintains a 0-issue baseline across all phases.
       - name: Flutter analyze (zero warnings policy)
         run: flutter analyze --fatal-infos
-        working-directory: noteai
 
       # ── 7. Unit tests ──────────────────────────────────────
       - name: Run unit tests
         run: flutter test --coverage
-        working-directory: noteai
 
       # ── 8. Coverage report ─────────────────────────────────
       # Uploads the LCOV coverage report as a workflow artifact.
@@ -97,5 +92,5 @@ jobs:
         if: always()
         with:
           name: coverage-report
-          path: noteai/coverage/lcov.info
+          path: coverage/lcov.info
           retention-days: 7
