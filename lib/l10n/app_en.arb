@@ -1,0 +1,458 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Notea AI",
+  "@appTitle": { "description": "Application title" },
+
+  "cancel": "Cancel",
+  "@cancel": { "description": "Generic cancel label" },
+
+  "retry": "Retry",
+  "@retry": { "description": "Generic retry label" },
+
+  "categoryAll": "All",
+  "@categoryAll": { "description": "Filter chip label for all categories" },
+
+  "categoryWork": "Work",
+  "@categoryWork": { "description": "Work category label" },
+
+  "categoryIdeas": "Ideas",
+  "@categoryIdeas": { "description": "Ideas category label" },
+
+  "categoryPersonal": "Personal",
+  "@categoryPersonal": { "description": "Personal category label" },
+
+  "categoryCreative": "Creative",
+  "@categoryCreative": { "description": "Creative category label" },
+
+  "backToExit": "Press back again to exit",
+  "@backToExit": { "description": "Snackbar shown when user presses back once on home" },
+
+  "searchTooltip": "Search notes",
+  "@searchTooltip": { "description": "Search icon button tooltip on HomeScreen" },
+
+  "noNotesYet": "No notes yet",
+  "@noNotesYet": { "description": "Empty state title when there are no notes at all" },
+
+  "noCategoryNotes": "No {category} notes",
+  "@noCategoryNotes": {
+    "description": "Empty state title for a specific category",
+    "placeholders": {
+      "category": { "type": "String" }
+    }
+  },
+
+  "tapToCreate": "Tap AI Magic to create your first note",
+  "@tapToCreate": { "description": "Empty state subtitle on HomeScreen" },
+
+  "couldNotLoadNotes": "Could not load notes",
+  "@couldNotLoadNotes": { "description": "Error state title on HomeScreen" },
+
+  "navHome": "HOME",
+  "@navHome": { "description": "Bottom nav label for home tab" },
+
+  "navInsights": "INSIGHTS",
+  "@navInsights": { "description": "Bottom nav label for insights tab" },
+
+  "navFolders": "FOLDERS",
+  "@navFolders": { "description": "Bottom nav label for folders tab" },
+
+  "navSettings": "SETTINGS",
+  "@navSettings": { "description": "Bottom nav label for settings tab" },
+
+  "editNote": "Edit Note",
+  "@editNote": { "description": "AppBar title when editing an existing note" },
+
+  "newNote": "New Note",
+  "@newNote": { "description": "AppBar title when creating a new note" },
+
+  "titleHint": "Title",
+  "@titleHint": { "description": "Hint text for the note title field" },
+
+  "contentHint": "Start writing...",
+  "@contentHint": { "description": "Hint text for the note content field" },
+
+  "saveTooltip": "Save note",
+  "@saveTooltip": { "description": "Tooltip on the save icon button in EditorScreen" },
+
+  "aiActionsTooltip": "AI Actions",
+  "@aiActionsTooltip": { "description": "Tooltip on the AI sparkle button in EditorScreen" },
+
+  "revertTooltip": "Revert to original",
+  "@revertTooltip": { "description": "Tooltip on the undo AI replacement button" },
+
+  "categoryTooltip": "Category",
+  "@categoryTooltip": { "description": "Tooltip on the category popup menu button" },
+
+  "nothingToPreview": "Nothing to preview yet.",
+  "@nothingToPreview": { "description": "Shown in preview mode when content is empty" },
+
+  "titleRequired": "Please add a title before saving",
+  "@titleRequired": { "description": "Snackbar when user tries to save with no title" },
+
+  "saveFailed": "Save failed: {error}",
+  "@saveFailed": {
+    "description": "Snackbar when saving a note throws an exception",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "undoLabel": "Undo",
+  "@undoLabel": { "description": "SnackBarAction label to undo an AI replacement" },
+
+  "copyLabel": "Copy",
+  "@copyLabel": { "description": "SnackBarAction label to copy summarized text" },
+
+  "writeSomethingFirst": "Write something first.",
+  "@writeSomethingFirst": { "description": "Snackbar when an AI action is triggered on empty content" },
+
+  "summarizeFailed": "Summarize failed: {message}",
+  "@summarizeFailed": {
+    "description": "Snackbar when summarization fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "toneUpdated": "Tone updated to professional.",
+  "@toneUpdated": { "description": "Snackbar after a successful tone change" },
+
+  "toneFailed": "Tone change failed: {message}",
+  "@toneFailed": {
+    "description": "Snackbar when tone change fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "ideaExpanded": "Idea expanded. Tap the preview button to edit.",
+  "@ideaExpanded": { "description": "Snackbar after successful idea expansion" },
+
+  "expandFailed": "Expand failed: {message}",
+  "@expandFailed": {
+    "description": "Snackbar when idea expansion fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "grammarFixed": "Grammar fixed.",
+  "@grammarFixed": { "description": "Snackbar after successful grammar fix" },
+
+  "grammarFailed": "Fix grammar failed: {message}",
+  "@grammarFailed": {
+    "description": "Snackbar when grammar fix fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "translateSuccess": "Translated to {language}.",
+  "@translateSuccess": {
+    "description": "Snackbar after a successful translation",
+    "placeholders": {
+      "language": { "type": "String" }
+    }
+  },
+
+  "translateFailed": "Translation failed: {message}",
+  "@translateFailed": {
+    "description": "Snackbar when translation fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "formatSuccess": "Text formatted.",
+  "@formatSuccess": { "description": "Snackbar after successful text formatting" },
+
+  "formatFailed": "Format failed: {message}",
+  "@formatFailed": {
+    "description": "Snackbar when text formatting fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "tasksLabel": "Tasks:",
+  "@tasksLabel": { "description": "Prefix label shown before extracted tasks in snackbar" },
+
+  "tasksFailed": "Task extraction failed: {message}",
+  "@tasksFailed": {
+    "description": "Snackbar when task extraction fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+
+  "aiAssistant": "AI ASSISTANT",
+  "@aiAssistant": { "description": "Header label inside the AI overlay menu" },
+
+  "poweredByGemini": "Powered by Gemini",
+  "@poweredByGemini": { "description": "Footer attribution inside the AI overlay menu" },
+
+  "summarize": "Summarize",
+  "@summarize": { "description": "AI action: summarize note" },
+
+  "extractTasks": "Extract Tasks",
+  "@extractTasks": { "description": "AI action: extract tasks from note" },
+
+  "changeTone": "Change Tone",
+  "@changeTone": { "description": "AI action: change note tone" },
+
+  "expandIdea": "Expand Idea",
+  "@expandIdea": { "description": "AI action: expand note idea" },
+
+  "fixGrammar": "Fix Grammar",
+  "@fixGrammar": { "description": "AI action: fix grammar in note" },
+
+  "translate": "Translate",
+  "@translate": { "description": "AI action: translate note" },
+
+  "formatText": "Format Text",
+  "@formatText": { "description": "AI action: format note text" },
+
+  "settingsTitle": "Settings",
+  "@settingsTitle": { "description": "AppBar title on SettingsScreen" },
+
+  "sectionAppearance": "Appearance",
+  "@sectionAppearance": { "description": "Section header for appearance settings" },
+
+  "appTheme": "App Theme",
+  "@appTheme": { "description": "Label for the theme selector row" },
+
+  "themeFollowsDevice": "Follows device setting",
+  "@themeFollowsDevice": { "description": "Subtitle when ThemeMode.system is selected" },
+
+  "themeAlwaysLight": "Always light",
+  "@themeAlwaysLight": { "description": "Subtitle when ThemeMode.light is selected" },
+
+  "themeAlwaysDark": "Always dark",
+  "@themeAlwaysDark": { "description": "Subtitle when ThemeMode.dark is selected" },
+
+  "themeSystem": "System",
+  "@themeSystem": { "description": "Segmented button label for system theme" },
+
+  "themeLight": "Light",
+  "@themeLight": { "description": "Segmented button label for light theme" },
+
+  "themeDark": "Dark",
+  "@themeDark": { "description": "Segmented button label for dark theme" },
+
+  "sectionAI": "AI",
+  "@sectionAI": { "description": "Section header for AI settings" },
+
+  "monthlyBudget": "Monthly Budget",
+  "@monthlyBudget": { "description": "Label for the budget slider in settings" },
+
+  "translateLanguage": "Translation Language",
+  "@translateLanguage": { "description": "Label for the translation language dropdown" },
+
+  "notesForInsights": "Notes for Insights",
+  "@notesForInsights": { "description": "Label for the notes-to-analyze slider" },
+
+  "notesCount": "{count} notes",
+  "@notesCount": {
+    "description": "Display value badge for notes-to-analyze slider",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "sectionNotes": "Notes",
+  "@sectionNotes": { "description": "Section header for notes settings" },
+
+  "defaultCategory": "Default Category",
+  "@defaultCategory": { "description": "Label for the default category dropdown" },
+
+  "confirmBeforeDelete": "Confirm before deleting",
+  "@confirmBeforeDelete": { "description": "Label for the confirm-delete toggle" },
+
+  "confirmDeleteOn": "Shows a confirmation dialog",
+  "@confirmDeleteOn": { "description": "Subtitle when confirm-delete is enabled" },
+
+  "confirmDeleteOff": "Direct delete without confirmation",
+  "@confirmDeleteOff": { "description": "Subtitle when confirm-delete is disabled" },
+
+  "sectionData": "Data",
+  "@sectionData": { "description": "Section header for data settings" },
+
+  "clearInsightsHistory": "Clear Insights History",
+  "@clearInsightsHistory": { "description": "List tile title for clearing history" },
+
+  "clearInsightsDesc": "Deletes all saved analyses",
+  "@clearInsightsDesc": { "description": "List tile subtitle for clearing history" },
+
+  "exportNotes": "Export Notes",
+  "@exportNotes": { "description": "List tile title for exporting notes" },
+
+  "exportNotesDesc": "Download all your notes as plain text",
+  "@exportNotesDesc": { "description": "List tile subtitle for exporting notes" },
+
+  "sectionAbout": "About",
+  "@sectionAbout": { "description": "Section header for about section" },
+
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "description": "App version subtitle in the about section",
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+
+  "githubRepo": "GitHub Repository",
+  "@githubRepo": { "description": "List tile title for the GitHub link" },
+
+  "viewSourceCode": "View source code",
+  "@viewSourceCode": { "description": "List tile subtitle for the GitHub link" },
+
+  "technologies": "Technologies",
+  "@technologies": { "description": "Label for the tech chips section in About" },
+
+  "clearInsightsDialogTitle": "Clear Insights History",
+  "@clearInsightsDialogTitle": { "description": "Title of the clear-history confirmation dialog" },
+
+  "clearInsightsDialogContent": "All saved AI analysis snapshots will be permanently deleted. This cannot be undone.",
+  "@clearInsightsDialogContent": { "description": "Body text of the clear-history confirmation dialog" },
+
+  "clearLabel": "Clear",
+  "@clearLabel": { "description": "Destructive confirm button in clear-history dialog" },
+
+  "noNotesToExport": "No notes to export yet.",
+  "@noNotesToExport": { "description": "Snackbar when export is attempted with no notes" },
+
+  "historyClearedMsg": "Insights history cleared.",
+  "@historyClearedMsg": { "description": "Snackbar after successfully clearing insights history" },
+
+  "couldNotOpenBrowser": "Could not open browser.",
+  "@couldNotOpenBrowser": { "description": "Snackbar when the GitHub URL cannot be launched" },
+
+  "exportFailed": "Export failed: {error}",
+  "@exportFailed": {
+    "description": "Snackbar when the export operation throws",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "couldNotClearHistory": "Could not clear history: {error}",
+  "@couldNotClearHistory": {
+    "description": "Snackbar when clear-history throws",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "insightsHistoryTitle": "Insights History",
+  "@insightsHistoryTitle": { "description": "AppBar title on FoldersScreen" },
+
+  "couldNotLoadHistory": "Could not load history",
+  "@couldNotLoadHistory": { "description": "Error message on FoldersScreen" },
+
+  "noAnalysesYet": "No analyses yet",
+  "@noAnalysesYet": { "description": "Empty state title on FoldersScreen" },
+
+  "noAnalysesDesc": "Go to Insights and tap \"Analyze\" to\ngenerate your first AI analysis.",
+  "@noAnalysesDesc": { "description": "Empty state description on FoldersScreen" },
+
+  "goToInsights": "Go to Insights",
+  "@goToInsights": { "description": "CTA button on empty FoldersScreen" },
+
+  "analysisNumber": "Analysis #{number}",
+  "@analysisNumber": {
+    "description": "Title for a snapshot card in history list",
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+
+  "moodLabel": "Mood",
+  "@moodLabel": { "description": "Sublabel for mood stat badge on snapshot card" },
+
+  "productivityLabel": "Productivity",
+  "@productivityLabel": { "description": "Sublabel for productivity stat badge on snapshot card" },
+
+  "insightsLabel": "Insights",
+  "@insightsLabel": { "description": "Sublabel for insights count stat badge on snapshot card" },
+
+  "yourInsights": "Your Insights",
+  "@yourInsights": { "description": "Large title on InsightsScreen collapsible app bar" },
+
+  "analyze": "Analyze",
+  "@analyze": { "description": "FilledButton label that triggers Gemini analysis" },
+
+  "shareInsightsTooltip": "Share insights",
+  "@shareInsightsTooltip": { "description": "Tooltip on the share icon button in InsightsScreen" },
+
+  "topicDistribution": "Topic Distribution",
+  "@topicDistribution": { "description": "Section header on InsightsScreen" },
+
+  "aiHighlights": "AI Highlights",
+  "@aiHighlights": { "description": "Section header on InsightsScreen" },
+
+  "weeklySummary": "Weekly Summary",
+  "@weeklySummary": { "description": "Section header on InsightsScreen" },
+
+  "goalTracking": "Goal Tracking",
+  "@goalTracking": { "description": "Section header on InsightsScreen" },
+
+  "recommendations": "Recommendations",
+  "@recommendations": { "description": "Section header on InsightsScreen" },
+
+  "poweredByGeminiPro": "Powered by Gemini Pro",
+  "@poweredByGeminiPro": { "description": "Footer attribution on InsightsScreen dashboard" },
+
+  "creatingInsights": "Creating your insights...",
+  "@creatingInsights": { "description": "Loading state title on InsightsScreen" },
+
+  "analyzingNotes": "Analyzing your notes with AI",
+  "@analyzingNotes": { "description": "Loading state subtitle on InsightsScreen" },
+
+  "couldNotGenerateInsights": "Could not generate insights",
+  "@couldNotGenerateInsights": { "description": "Error state title on InsightsScreen" },
+
+  "tryAgain": "Try Again",
+  "@tryAgain": { "description": "Retry button label on InsightsScreen error state" },
+
+  "newInsightsLabel": "New Insights",
+  "@newInsightsLabel": { "description": "StatCard label for new insights count" },
+
+  "budgetPerMonth": "${amount}/mo",
+  "@budgetPerMonth": {
+    "description": "Budget slider value badge (e.g. $10/mo)",
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "aiBudgetLabel": "AI Budget: ${spend} / $10.00",
+  "@aiBudgetLabel": {
+    "description": "Budget chip text on InsightsScreen",
+    "placeholders": {
+      "spend": { "type": "String" }
+    }
+  },
+
+  "searchHint": "Search notes",
+  "@searchHint": { "description": "Hint text in search bar" },
+
+  "searchType": "Type to search your notes",
+  "@searchType": { "description": "Empty search state message" },
+
+  "searchNoResults": "No results for \"{query}\"",
+  "@searchNoResults": {
+    "description": "Shown when search returns nothing",
+    "placeholders": { "query": { "type": "String" } }
+  },
+
+  "profileTitle": "Profile",
+  "@profileTitle": { "description": "Title of profile customization sheet" },
+
+  "profileColorLabel": "Color",
+  "@profileColorLabel": { "description": "Label for color picker row in profile sheet" },
+
+  "profileInitialLabel": "Letter or emoji",
+  "@profileInitialLabel": { "description": "Label for initial/emoji field in profile sheet" },
+
+  "profileInitialHint": "e.g. A, 😊",
+  "@profileInitialHint": { "description": "Hint in the initial/emoji text field" }
+}

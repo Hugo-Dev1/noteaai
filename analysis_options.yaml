@@ -1,0 +1,29 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    missing_required_param: error
+    missing_return: error
+  exclude:
+    # Exclude generated files — they do not follow our style rules
+    # and modifying them would break the code-generation workflow.
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    # Test files use a relaxed style — verbose argument values and
+    # missing trailing commas improve test readability without
+    # compromising production code quality.
+    - "test/**"
+
+linter:
+  rules:
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_fields
+    - prefer_final_locals
+    - avoid_unnecessary_containers
+    - sized_box_for_whitespace
+    - use_super_parameters
+    - prefer_single_quotes
+    - avoid_redundant_argument_values
+    - require_trailing_commas

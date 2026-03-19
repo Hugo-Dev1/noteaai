@@ -1,0 +1,101 @@
+# ============================================================
+# NoteAI — Continuous Integration Pipeline
+#
+# Runs on every push to main/develop and on every pull request
+# targeting main.
+#
+# Pipeline stages:
+#   1. Checkout + Flutter setup (cached)
+#   2. Install dependencies
+#   3. Code generation (Riverpod @riverpod + Isar @collection)
+#   4. Security check — verify .env is not committed
+#   5. Static analysis (flutter analyze --fatal-infos, zero-warnings policy)
+#   6. Unit tests with coverage report
+#
+# Why --fatal-infos on analyze?
+# INFO-level diagnostics in Dart are often performance hints or deprecations.
+# Treating them as fatal keeps the codebase ahead of API changes and signals
+# to reviewers that the lint baseline is strict, not aspirational.
+# ============================================================
+
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 1. Checkout ────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Flutter SDK ─────────────────────────────────────
+      # Caches the Flutter SDK between runs to avoid re-downloading
+      # ~500MB on every push. The cache key is the Flutter version
+      # so a version bump automatically invalidates it.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.x'
+          channel: 'stable'
+          cache: true
+
+      # ── 3. Dependencies ────────────────────────────────────
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: noteai
+
+      # ── 4. Code generation ─────────────────────────────────
+      # Must run before analyze and test because:
+      #   - Riverpod @riverpod annotations generate *.g.dart provider files.
+      #   - Isar @collection annotations generate *.g.dart schema adapters.
+      # Without this step, the analyzer reports missing generated symbols.
+      - name: Generate code (Riverpod + Isar)
+        run: dart run build_runner build --delete-conflicting-outputs
+        working-directory: noteai
+
+      # ── 5. Security check ──────────────────────────────────
+      # Verifies that the .env file (which contains the Gemini API key)
+      # has not been accidentally staged and committed.
+      # This is a defense-in-depth check — .gitignore should prevent it,
+      # but CI provides a hard guarantee.
+      - name: Verify .env is not committed
+        run: |
+          if git ls-files --error-unmatch noteai/.env 2>/dev/null; then
+            echo "SECURITY ERROR: .env is tracked by git. Remove it with:"
+            echo "  git rm --cached noteai/.env"
+            echo "  echo '.env' >> noteai/.gitignore"
+            exit 1
+          fi
+          echo "Security check passed: .env is not committed to version control."
+
+      # ── 6. Static analysis ─────────────────────────────────
+      # --fatal-infos treats INFO diagnostics as errors.
+      # The project maintains a 0-issue baseline across all phases.
+      - name: Flutter analyze (zero warnings policy)
+        run: flutter analyze --fatal-infos
+        working-directory: noteai
+
+      # ── 7. Unit tests ──────────────────────────────────────
+      - name: Run unit tests
+        run: flutter test --coverage
+        working-directory: noteai
+
+      # ── 8. Coverage report ─────────────────────────────────
+      # Uploads the LCOV coverage report as a workflow artifact.
+      # Future enhancement: enforce a minimum coverage threshold
+      # using lcov --list and a percentage check.
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: noteai/coverage/lcov.info
+          retention-days: 7
